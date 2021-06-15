@@ -72,6 +72,7 @@ if !noConfirm && !lib.WaitForConfirm(cmd) {
     // if start is no, do not continue
     return
 }
+```
 
 Then parses logs using the main logic Function. 
 

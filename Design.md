@@ -1,4 +1,8 @@
 # Code Structure
-nagini is laid out in a fairly simple manner. The top of the program is ran out of `main.go`, which is the entrypoint.
+nagini is laid out in a fairly simple manner. The top of the program is ran out of `main.go`, which is the entrypoint. All it does is call the root command to handle command-line input with `cmd.Execute()`:
 
-Main uses its registered commands in `cmd/`.
+```golang
+func main() {
+	cmd.Execute()
+}
+```

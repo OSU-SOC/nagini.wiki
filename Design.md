@@ -35,4 +35,14 @@ func init() {
 ```
 # Global Config
 
-Global configurations are read from both `/etc/nagini/config.yaml`, and `~/.config/nagini/config.yaml`, in that order.
+Global configurations are read from both `/etc/nagini/config.yaml`, and `~/.config/nagini/config.yaml`, in that order. It first reads flags from /etc, and then if a local config exists in ~/.config per user it will override those configurations.
+
+Those configurations are used as the default inputs for all flags that are used. For example, in `cmd/root.go:init()` the following line is called:
+
+```golang
+// default zeek dir
+rootCmd.PersistentFlags().StringVarP(&logDir, "logdir", "i",
+	globalConfig.GetString("zeek_log_dir"),
+	"Zeek log directory",
+)
+```

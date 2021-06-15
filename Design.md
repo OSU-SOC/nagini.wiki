@@ -135,3 +135,4 @@ The main logic of nagini exists in the `lib/files.go:ParseLogs()` function. It w
 nagini uitlizes sync.WaitGroups to wait for goRoutines to finish before continuing certain tasks. These essentially work as a counter to say how many routines are still running. Each time we start a routine, we increase the counter. And every time one is finish, we decrease the counter. We can wait on these groups to stall until the counter reaches zero.
 
 In general, we have the following structure of go routines:
+![nagini](https://user-images.githubusercontent.com/23021675/122138011-b8bf6080-cdfa-11eb-8b86-03252d961b9e.png)

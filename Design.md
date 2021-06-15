@@ -33,6 +33,48 @@ func init() {
 	rootCmd.AddCommand(runCmd)
 }
 ```
+
+Next, all PreRun functions are ran. For example, the `rootCmd` has a PersistentPreRun, which means it will run for every sub command.
+```golang
+PersistentPreRun: func(cmd *cobra.Command, args []string) {
+		// set up logger based on verbosity
+		if verbose == true {
+			debugLog = log.New(os.Stderr, "", log.LstdFlags)
+		} else {
+			debugLog = log.New(io.Discard, "", 0)
+		}
+
+	},
+```
+
+While PreRuns are ran only for that command and no children or related commands.
+
+Next, the actual logic of the function is ran. Using `nagini run` as an example, there is `cmd/run.go:runCmd.Run()` which is a function that is actually ran.
+
+This parses args and verifies their validity:
+```golang
+... := parseRunParams(cmd, args[0], args[1:])
+```
+
+Prints all variables that were read:
+
+```golang
+cmd.Printf("Zeek Log Directory:\t%s\n", logDir)
+...
+cmd.Printf("Threads:\t\t%d\n", threads)
+```
+
+Asks for confirmation:
+
+```golang
+if !noConfirm && !lib.WaitForConfirm(cmd) {
+    // if start is no, do not continue
+    return
+}
+
+Then parses logs using the main logic Function. This is `lib.ParseLogs()`. Almost all functions exist to change the parameters that are entered in to this function.
+```
+
 # Global Config
 
 Global configurations are read from both `/etc/nagini/config.yaml`, and `~/.config/nagini/config.yaml`, in that order. It first reads flags from /etc, and then if a local config exists in ~/.config per user it will override those configurations.

@@ -13,3 +13,11 @@ func main() {
 }
 
 ```
+
+Next, the root command is called. The `Execute()` function in root registeres the rootCmd and calls `rootCmd.Execute()`, which in turn acts as our actual main function.
+
+```golang
+func Execute() {
+	cobra.CheckErr(rootCmd.Execute())
+}
+```

@@ -53,4 +53,5 @@ We can summarize the order in which configuration values are applied, and if the
 
 1. `/etc/config/nagini/config.yaml`
 2. `~/.config/nagini/config.yaml`
+3. runtime .yaml files (for `play` subcommand, not implemented at the time of this writing 6/15/2021)
 3. Command line args

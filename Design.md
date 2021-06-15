@@ -1,4 +1,5 @@
 # Code Structure
+### Main Entrypoint
 nagini is laid out in a fairly simple manner. First, all `init` functions are called. Namely, these only exist in cmd/root.go and all other cmd/* files.
 
 The top of the program is ran out of `main.go`, which is the entrypoint. All it does is call the root command to handle command-line input with `cmd.Execute()`:
@@ -15,7 +16,7 @@ func main() {
 }
 
 ```
-
+### cmd Files
 Next, the root command is called. The `Execute()` function in root registeres the rootCmd and calls `rootCmd.Execute()`, which in turn acts as our actual main function.
 
 ```golang
@@ -85,6 +86,8 @@ lib.ParseLogs(cmd,
 
 This is `lib.ParseLogs()`. Almost all functions exist to change the parameters that are entered in to this function. See the below section on `lib.ParseLogs()` for more information on how it works.
 ```
+
+### lib Files
 
 # Global Config
 

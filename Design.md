@@ -74,7 +74,7 @@ if !noConfirm && !lib.WaitForConfirm(cmd) {
 
 Then parses logs using the main logic Function. 
 
-```
+```golang
 lib.ParseLogs(cmd,
     func(logFile string, outputFile string, curTime time.Time, wgDate *sync.WaitGroup, taskBar *pb.ProgressBar) {
         runCommand(targetCommand, targetCommandArgs, logFile, outputFile, curTime, wgDate, taskBar)

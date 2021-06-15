@@ -17,7 +17,7 @@ func main() {
 
 ```
 ### cmd Files
-Next, the root command is called. The `Execute()` function in root registeres the rootCmd and calls `rootCmd.Execute()`, which in turn acts as our actual main function.
+Next, the root command is called. The `Execute()` function in root registers the rootCmd and calls `rootCmd.Execute()`, which in turn acts as our actual main function. This uses the `cobra` library in Go, and all subcommands are generated with the `cobra` generator. For more information on how to use this, checkout the [Cobra Github Page](https://github.com/spf13/cobra).
 
 ```golang
 func Execute() {
@@ -88,6 +88,7 @@ This is `lib.ParseLogs()`. Almost all functions exist to change the parameters t
 ```
 
 ### lib Files
+In general, all logic for 
 
 # Global Config
 

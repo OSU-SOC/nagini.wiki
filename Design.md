@@ -33,3 +33,6 @@ func init() {
 	rootCmd.AddCommand(runCmd)
 }
 ```
+# Global Config
+
+Global configurations are read from both `/etc/nagini/config.yaml`, and `~/.config/nagini/config.yaml`, in that order.

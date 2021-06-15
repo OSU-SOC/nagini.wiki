@@ -130,3 +130,8 @@ The main logic of nagini exists in the `lib/files.go:ParseLogs()` function. It w
 8. Do this for every day.
 8. Wait for every day to finish.
 9. If --concat or singleFile is set, read all finished days into a single in-order file.
+
+## Parallel Go-Routine Sync-Wait groups
+nagini uitlizes sync.WaitGroups to wait for goRoutines to finish before continuing certain tasks. These essentially work as a counter to say how many routines are still running. Each time we start a routine, we increase the counter. And every time one is finish, we decrease the counter. We can wait on these groups to stall until the counter reaches zero.
+
+In general, we have the following structure of go routines:

@@ -119,4 +119,14 @@ We can summarize the order in which configuration values are applied, and if the
 3. Command line args
 
 # ParseLogs() function - General Parallel log file logic
-
+The main logic of nagini exists in the `lib/files.go:ParseLogs()` function. It works as follows:
+1. Establish start and end times, by the hour. 
+2. Create an iterator of time to go through every hour of that date range. Call this iterator `curTime`. This will go through individual files.
+3. Create an iterator of time to go through every day of that date range. Call this iterator `curDate`. This will know which directory to enter when going through zeek logs. Basically, we need something along the lines of `curDate/type:curTime.log`
+4. For every hour, find all log files of that hour. Because of how zeek works, there occasionally may be several logs files of the same hour.
+5. For each log file of that hour, queue of a log parse of that log and add it to the pool for that hour, and run the filter command that is specified.
+6. Complete this loop for every log file.
+7. For every day, wait on all hours for that day. When the entire day is finished, concat all files in to a single file.
+8. Do this for every day.
+8. Wait for every day to finish.
+9. If --concat or singleFile is set, read all finished days into a single in-order file.

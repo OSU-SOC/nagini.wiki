@@ -72,7 +72,18 @@ if !noConfirm && !lib.WaitForConfirm(cmd) {
     return
 }
 
-Then parses logs using the main logic Function. This is `lib.ParseLogs()`. Almost all functions exist to change the parameters that are entered in to this function.
+Then parses logs using the main logic Function. 
+
+```
+lib.ParseLogs(cmd,
+    func(logFile string, outputFile string, curTime time.Time, wgDate *sync.WaitGroup, taskBar *pb.ProgressBar) {
+        runCommand(targetCommand, targetCommandArgs, logFile, outputFile, curTime, wgDate, taskBar)
+    },
+    debugLog, startTime, endTime, logType, resolvedLogDir, resolvedOutDir, threads, singleFile, writeStdout,
+)
+
+
+This is `lib.ParseLogs()`. Almost all functions exist to change the parameters that are entered in to this function. See the below section on `lib.ParseLogs()` for more information on how it works.
 ```
 
 # Global Config

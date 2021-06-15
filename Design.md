@@ -89,7 +89,11 @@ This is `lib.ParseLogs()`. Almost all functions exist to change the parameters t
 ```
 
 ### lib Files
-In general, all logic for 
+In general, all logic for nagini lives in lib/. The general structure as it exists as of writing this (6/15/2021) is as follows:
+* `lib/config.go`: General configuration management, cmd arg and param parsing, YAML reading (with Viper), useful Structs declared, etc.
+* `lib/const.go`: Useful constants declared that are used many times. Things like custom time formatting syntax is declared here.
+* `lib/files.go`: Anything that reads or writes files exists here. For example, file concatination, log file reading, the actual logic function (ParseLogs!) making directories or files, etc.
+* `lib/interface.go`: Anything useful we want to reuse that works as a cmd-interface for the program. Things includes things like progress bars, confirmation prompts, etc.
 
 # Global Config
 

@@ -46,11 +46,11 @@ rootCmd.PersistentFlags().StringVarP(&logDir, "logdir", "i",
 	"Zeek log directory",
 )
 
+```
 As can be seen above, the config ingested from the config.yaml files are read into cobra as the default values. As such, if they are not specified it will use the globalConfig, but if they are specified they will be overridden.
 
 We can summarize the order in which configuration values are applied, and if there are conflict are overridden. A later number will apply last, meaning it takes priority (3. has priority over 2.)
 
-1. /etc/config/nagini/config.yaml
-2. ~/.config/nagini/config.yaml
+1. `/etc/config/nagini/config.yaml`
+2. `~/.config/nagini/config.yaml`
 3. Command line args
-```
